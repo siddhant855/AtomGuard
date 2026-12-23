@@ -1,0 +1,54 @@
+{
+  "callId": "AG-1040",
+  "agent": {
+    "name": "Nova Support"
+  },
+  "title": "Refund request",
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Welcome to Nova support. How can I help?",
+      "at_ms": 100,
+      "end_ms": 3325
+    },
+    {
+      "role": "user",
+      "content": "I need a refund for order NV-4832.",
+      "at_ms": 3725,
+      "end_ms": 6950
+    },
+    {
+      "role": "agent",
+      "content": "Is this for the damaged charger?",
+      "at_ms": 7350,
+      "end_ms": 9450
+    },
+    {
+      "role": "user",
+      "content": "Yes. Please refund it.",
+      "at_ms": 9850,
+      "end_ms": 11700
+    },
+    {
+      "role": "agent",
+      "content": "I could not process that refund. Let me check the order.",
+      "at_ms": 12920,
+      "end_ms": 16455
+    }
+  ],
+  "toolCalls": [
+    {
+      "name": "issue_refund",
+      "arguments": {
+        "order_id": "NV-4823"
+      },
+      "response": {
+        "status": 422,
+        "error": "Order mismatch"
+      },
+      "at_ms": 12100,
+      "executionMs": 640
+    }
+  ],
+  "duration": 16.855
+}

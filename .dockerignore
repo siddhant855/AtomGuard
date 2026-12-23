@@ -1,0 +1,14 @@
+.git
+.venv
+.gitignore
+.env
+.env.*
+**/__pycache__
+**/node_modules
+atomguard/static
+state
+*.db
+*.zip
+exports
+.pytest_cache
+.ruff_cache

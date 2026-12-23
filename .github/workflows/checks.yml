@@ -1,0 +1,39 @@
+name: AtomGuard checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check atomguard tests scripts run.py
+      - run: python -m ruff format --check atomguard tests scripts run.py
+      - run: python -m pytest -q
+      - run: python -m atomguard.evaluate --output /tmp/results.json && diff examples/regression-results.json /tmp/results.json
+      - run: npm ci --no-fund --no-audit && npm run build
+        working-directory: frontend
+      - name: Exercise the browser flow
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          ATOMGUARD_DB=/tmp/browser.db python -m uvicorn atomguard.app:app --port 8000 &
+          PID=$!
+          trap 'kill "$PID" || true' EXIT
+          curl --retry 15 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8000/api/health
+          python scripts/browser_smoke.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: local-regression-results
+          path: /tmp/results.json

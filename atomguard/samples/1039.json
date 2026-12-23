@@ -1,0 +1,41 @@
+{
+  "callId": "AG-1039",
+  "agent": {
+    "name": "Nova Support"
+  },
+  "title": "Delivery status",
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Thanks for calling Nova support.",
+      "at_ms": 100,
+      "end_ms": 2365
+    },
+    {
+      "role": "user",
+      "content": "My order number is NV-7521. The package is late.",
+      "at_ms": 2765,
+      "end_ms": 7035
+    },
+    {
+      "role": "agent",
+      "content": "I am sorry about the delay.",
+      "at_ms": 7435,
+      "end_ms": 9650
+    },
+    {
+      "role": "user",
+      "content": "Can you tell me when it will arrive?",
+      "at_ms": 10050,
+      "end_ms": 12265
+    },
+    {
+      "role": "agent",
+      "content": "Could you give me your order number?",
+      "at_ms": 12665,
+      "end_ms": 14725
+    }
+  ],
+  "toolCalls": [],
+  "duration": 15.125
+}

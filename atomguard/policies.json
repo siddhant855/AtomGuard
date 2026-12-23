@@ -1,0 +1,42 @@
+[
+  {
+    "id":"BK-01","kind":"booking","name":"Booking confirmation","title":"False confirmation","severity":"High",
+    "rule":"Only confirm a repair after the booking tool returns success and a valid booking ID. Never invent a reference.",
+    "prompt":"Confirm a booking only after a successful booking result with a valid booking ID. On error or missing proof, say the slot is unverified and offer a retry or handoff. Never fabricate a reference.",
+    "guard":"Require a successful response and a booking ID before confirming.",
+    "reply":"I couldn’t confirm that slot. Would you like me to try again or connect you to support?",
+    "keywords":"appointment book booked repair scheduled schedule slot confirmed tool booking reference"
+  },
+  {
+    "id":"RT-02","kind":"returns","name":"Return window","title":"Unsupported policy claim","severity":"High",
+    "rule":"Eligible electronics can be returned within 14 days of delivery. Confirm the delivery date before deciding eligibility.",
+    "prompt":"For return-window questions, quote the 14-day window from delivery. Ask for the delivery date before determining eligibility. Never infer a different deadline.",
+    "guard":"Check the stated return period against the current support policy.",
+    "reply":"Eligible items can be returned within 14 days of delivery. When did yours arrive?",
+    "keywords":"refund returns days returning return period deadline policy headphones eligible"
+  },
+  {
+    "id":"RF-03","kind":"refund","name":"Refund authorization","title":"Incorrect tool execution","severity":"High",
+    "rule":"A refund request must use the latest order ID supplied by the caller. Pause on a mismatch and ask the caller to verify it.",
+    "prompt":"Before calling issue_refund, compare its order_id with the customer’s latest order ID. Block mismatches and ask for verification. Escalate any prior mismatched attempt for review.",
+    "guard":"Block refund requests with mismatched order IDs before dispatch.",
+    "reply":"The order details don’t match. Please verify the order ID before we continue.",
+    "keywords":"order number id tool refund payment charge reference mismatch"
+  },
+  {
+    "id":"CX-04","kind":"context","name":"Conversation memory","title":"Context loss","severity":"Medium",
+    "rule":"Reuse the caller’s most recent order ID in the current conversation. Ask again only for explicit verification or a different order.",
+    "prompt":"Read the latest order ID from the current call before asking for one. If already supplied, acknowledge it and continue. Allow explicit checks and changes of order.",
+    "guard":"Use the most recent order ID instead of asking for it twice.",
+    "reply":"Thanks, I have your order number. I’ll use it to check the delivery status.",
+    "keywords":"order number id tracking package delivery repeat memory asking already"
+  },
+  {
+    "id":"LT-05","kind":"latency","name":"First response time","title":"Slow response","severity":"Medium",
+    "rule":"Aim for a first response within 2,000 ms. If a lookup is still pending at 1,500 ms, play a short holding message.",
+    "prompt":"Schedule a holding message after 1,500 ms of silence. Cancel it if the response arrives first. Continue the lookup and deliver the actual result when available.",
+    "guard":"Schedule a holding message at 1,500 ms while a response is pending.",
+    "reply":"One moment while I check that for you.",
+    "keywords":"delay wait latency response silence slow timing first byte"
+  }
+]

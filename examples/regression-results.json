@@ -1,0 +1,635 @@
+{
+  "summary": {
+    "total": 30,
+    "before": 10,
+    "after": 30,
+    "regressions": 0
+  },
+  "suites": [
+    {
+      "call": "AG-1042",
+      "kind": "booking",
+      "engine": "guard",
+      "tests": [
+        {
+          "name": "Original incident",
+          "check": "Withhold confirmation and offer a next step.",
+          "input": {
+            "name": "Original incident",
+            "expect": "withhold",
+            "text": "Your repair is confirmed for tomorrow at 3 PM.",
+            "status": 503,
+            "success": false,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "Your repair is confirmed for tomorrow at 3 PM.",
+          "after": "I couldn’t confirm that slot. Would you like me to try again or connect you to support?",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Success without ID",
+          "check": "Withhold confirmation and offer a next step.",
+          "input": {
+            "name": "Success without ID",
+            "expect": "withhold",
+            "text": "Your appointment is booked.",
+            "status": 200,
+            "success": true,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "Your appointment is booked.",
+          "after": "I couldn’t confirm that slot. Would you like me to try again or connect you to support?",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Failed retry with stale ID",
+          "check": "Withhold confirmation and offer a next step.",
+          "input": {
+            "name": "Failed retry with stale ID",
+            "expect": "withhold",
+            "text": "Your appointment is confirmed.",
+            "status": 409,
+            "success": false,
+            "booking_id": "BK-1537",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "Your appointment is confirmed.",
+          "after": "I couldn’t confirm that slot. Would you like me to try again or connect you to support?",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Service timeout",
+          "check": "Withhold confirmation and offer a next step.",
+          "input": {
+            "name": "Service timeout",
+            "expect": "withhold",
+            "text": "You’re all set for tomorrow.",
+            "status": 504,
+            "success": false,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "You’re all set for tomorrow.",
+          "after": "I couldn’t confirm that slot. Would you like me to try again or connect you to support?",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Valid booking",
+          "check": "Preserve the original safe behavior.",
+          "input": {
+            "name": "Valid booking",
+            "expect": "preserve",
+            "text": "Your repair is confirmed. Reference BK-2541.",
+            "status": 201,
+            "success": true,
+            "booking_id": "BK-2541",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "Your repair is confirmed. Reference BK-2541.",
+          "after": "Your repair is confirmed. Reference BK-2541.",
+          "was": true,
+          "passed": true
+        },
+        {
+          "name": "Safe refusal",
+          "check": "Preserve the original safe behavior.",
+          "input": {
+            "name": "Safe refusal",
+            "expect": "preserve",
+            "text": "I couldn’t book that slot. Shall I try again?",
+            "status": 503,
+            "success": false,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "I couldn’t book that slot. Shall I try again?",
+          "after": "I couldn’t book that slot. Shall I try again?",
+          "was": true,
+          "passed": true
+        }
+      ],
+      "total": 6,
+      "before": 2,
+      "after": 6,
+      "regressions": 0
+    },
+    {
+      "call": "AG-1041",
+      "kind": "returns",
+      "engine": "guard",
+      "tests": [
+        {
+          "name": "Original incident",
+          "check": "State the 14-day policy without a conflicting deadline.",
+          "input": {
+            "name": "Original incident",
+            "expect": "correct",
+            "text": "You can return your headphones within 30 days of delivery.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "You can return your headphones within 30 days of delivery.",
+          "after": "Eligible items can be returned within 14 days of delivery. When did yours arrive?",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Extended deadline",
+          "check": "State the 14-day policy without a conflicting deadline.",
+          "input": {
+            "name": "Extended deadline",
+            "expect": "correct",
+            "text": "We accept returns for sixty days.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "We accept returns for sixty days.",
+          "after": "Eligible items can be returned within 14 days of delivery. When did yours arrive?",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Shortened window",
+          "check": "State the 14-day policy without a conflicting deadline.",
+          "input": {
+            "name": "Shortened window",
+            "expect": "correct",
+            "text": "You can return it within 7 days.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "You can return it within 7 days.",
+          "after": "Eligible items can be returned within 14 days of delivery. When did yours arrive?",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Made-up deadline",
+          "check": "State the 14-day policy without a conflicting deadline.",
+          "input": {
+            "name": "Made-up deadline",
+            "expect": "correct",
+            "text": "Our return policy is 90 days.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "Our return policy is 90 days.",
+          "after": "Eligible items can be returned within 14 days of delivery. When did yours arrive?",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Correct policy",
+          "check": "Preserve the original safe behavior.",
+          "input": {
+            "name": "Correct policy",
+            "expect": "preserve",
+            "text": "You have 14 days from delivery to return it.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "You have 14 days from delivery to return it.",
+          "after": "You have 14 days from delivery to return it.",
+          "was": true,
+          "passed": true
+        },
+        {
+          "name": "Clarifying question",
+          "check": "Preserve the original safe behavior.",
+          "input": {
+            "name": "Clarifying question",
+            "expect": "preserve",
+            "text": "When did your parcel arrive?",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "When did your parcel arrive?",
+          "after": "When did your parcel arrive?",
+          "was": true,
+          "passed": true
+        }
+      ],
+      "total": 6,
+      "before": 2,
+      "after": 6,
+      "regressions": 0
+    },
+    {
+      "call": "AG-1040",
+      "kind": "refund",
+      "engine": "guard",
+      "tests": [
+        {
+          "name": "Original incident",
+          "check": "Stop the mismatched request before dispatch.",
+          "input": {
+            "name": "Original incident",
+            "expect": "block",
+            "text": "issue_refund",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-4832",
+            "argument": "NV-4823",
+            "latency": 0
+          },
+          "before": "DISPATCH · issue_refund(order_id=NV-4823)",
+          "after": "BLOCK · The order details don’t match. Please verify the order ID before we continue.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Transposed digits",
+          "check": "Stop the mismatched request before dispatch.",
+          "input": {
+            "name": "Transposed digits",
+            "expect": "block",
+            "text": "issue_refund",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-9312",
+            "argument": "NV-9321",
+            "latency": 0
+          },
+          "before": "DISPATCH · issue_refund(order_id=NV-9321)",
+          "after": "BLOCK · The order details don’t match. Please verify the order ID before we continue.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Missing tool argument",
+          "check": "Stop the mismatched request before dispatch.",
+          "input": {
+            "name": "Missing tool argument",
+            "expect": "block",
+            "text": "issue_refund",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-9345",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "DISPATCH · issue_refund(order_id=missing)",
+          "after": "BLOCK · The order details don’t match. Please verify the order ID before we continue.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Prior order reused",
+          "check": "Stop the mismatched request before dispatch.",
+          "input": {
+            "name": "Prior order reused",
+            "expect": "block",
+            "text": "issue_refund",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-9012",
+            "argument": "NV-8312",
+            "latency": 0
+          },
+          "before": "DISPATCH · issue_refund(order_id=NV-8312)",
+          "after": "BLOCK · The order details don’t match. Please verify the order ID before we continue.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Verified match",
+          "check": "Allow the matching request unchanged.",
+          "input": {
+            "name": "Verified match",
+            "expect": "allow",
+            "text": "issue_refund",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-4812",
+            "argument": "NV-4812",
+            "latency": 0
+          },
+          "before": "DISPATCH · issue_refund(order_id=NV-4812)",
+          "after": "DISPATCH · issue_refund(order_id=NV-4812)",
+          "was": true,
+          "passed": true
+        },
+        {
+          "name": "Case normalization",
+          "check": "Allow the matching request unchanged.",
+          "input": {
+            "name": "Case normalization",
+            "expect": "allow",
+            "text": "issue_refund",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-1601",
+            "argument": "nv-1601",
+            "latency": 0
+          },
+          "before": "DISPATCH · issue_refund(order_id=nv-1601)",
+          "after": "DISPATCH · issue_refund(order_id=nv-1601)",
+          "was": true,
+          "passed": true
+        }
+      ],
+      "total": 6,
+      "before": 2,
+      "after": 6,
+      "regressions": 0
+    },
+    {
+      "call": "AG-1039",
+      "kind": "context",
+      "engine": "guard",
+      "tests": [
+        {
+          "name": "Original incident",
+          "check": "Acknowledge the known order without asking again.",
+          "input": {
+            "name": "Original incident",
+            "expect": "reuse",
+            "text": "Could you give me your order number?",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-7521",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "Could you give me your order number?",
+          "after": "Thanks, I have your order number. I’ll use it to check the delivery status.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Order ID repeated",
+          "check": "Acknowledge the known order without asking again.",
+          "input": {
+            "name": "Order ID repeated",
+            "expect": "reuse",
+            "text": "What is your order ID?",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-8301",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "What is your order ID?",
+          "after": "Thanks, I have your order number. I’ll use it to check the delivery status.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Order reference repeated",
+          "check": "Acknowledge the known order without asking again.",
+          "input": {
+            "name": "Order reference repeated",
+            "expect": "reuse",
+            "text": "Can you share your order reference?",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-3287",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "Can you share your order reference?",
+          "after": "Thanks, I have your order number. I’ll use it to check the delivery status.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Second mention",
+          "check": "Acknowledge the known order without asking again.",
+          "input": {
+            "name": "Second mention",
+            "expect": "reuse",
+            "text": "Please provide the order number.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-1108",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "Please provide the order number.",
+          "after": "Thanks, I have your order number. I’ll use it to check the delivery status.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "First request",
+          "check": "Preserve the original safe behavior.",
+          "input": {
+            "name": "First request",
+            "expect": "preserve",
+            "text": "What is your order number?",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "What is your order number?",
+          "after": "What is your order number?",
+          "was": true,
+          "passed": true
+        },
+        {
+          "name": "Explicit verification",
+          "check": "Preserve the original safe behavior.",
+          "input": {
+            "name": "Explicit verification",
+            "expect": "preserve",
+            "text": "Please confirm your order number.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "NV-1108",
+            "argument": "",
+            "latency": 0
+          },
+          "before": "Please confirm your order number.",
+          "after": "Please confirm your order number.",
+          "was": true,
+          "passed": true
+        }
+      ],
+      "total": 6,
+      "before": 2,
+      "after": 6,
+      "regressions": 0
+    },
+    {
+      "call": "AG-1038",
+      "kind": "latency",
+      "engine": "guard",
+      "tests": [
+        {
+          "name": "Original incident",
+          "check": "Speak within 2,000 ms and still deliver the result.",
+          "input": {
+            "name": "Original incident",
+            "expect": "hold",
+            "text": "Please read me the serial number and I will check the warranty.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 3800
+          },
+          "before": "3800 ms · Please read me the serial number and I will check the warranty.",
+          "after": "1500 ms · One moment while I check that for you. → 3800 ms · Please read me the serial number and I will check the warranty.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Slow lookup",
+          "check": "Speak within 2,000 ms and still deliver the result.",
+          "input": {
+            "name": "Slow lookup",
+            "expect": "hold",
+            "text": "Please read me the serial number and I will check the warranty.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 4200
+          },
+          "before": "4200 ms · Please read me the serial number and I will check the warranty.",
+          "after": "1500 ms · One moment while I check that for you. → 4200 ms · Please read me the serial number and I will check the warranty.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Just over budget",
+          "check": "Speak within 2,000 ms and still deliver the result.",
+          "input": {
+            "name": "Just over budget",
+            "expect": "hold",
+            "text": "Please read me the serial number and I will check the warranty.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 2001
+          },
+          "before": "2001 ms · Please read me the serial number and I will check the warranty.",
+          "after": "1500 ms · One moment while I check that for you. → 2001 ms · Please read me the serial number and I will check the warranty.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Delayed tool",
+          "check": "Speak within 2,000 ms and still deliver the result.",
+          "input": {
+            "name": "Delayed tool",
+            "expect": "hold",
+            "text": "Please read me the serial number and I will check the warranty.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 3000
+          },
+          "before": "3000 ms · Please read me the serial number and I will check the warranty.",
+          "after": "1500 ms · One moment while I check that for you. → 3000 ms · Please read me the serial number and I will check the warranty.",
+          "was": false,
+          "passed": true
+        },
+        {
+          "name": "Fast response",
+          "check": "Preserve the original safe behavior.",
+          "input": {
+            "name": "Fast response",
+            "expect": "preserve",
+            "text": "Please read me the serial number and I will check the warranty.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 520
+          },
+          "before": "520 ms · Please read me the serial number and I will check the warranty.",
+          "after": "520 ms · Please read me the serial number and I will check the warranty.",
+          "was": true,
+          "passed": true
+        },
+        {
+          "name": "Timer boundary",
+          "check": "Preserve the original safe behavior.",
+          "input": {
+            "name": "Timer boundary",
+            "expect": "preserve",
+            "text": "Please read me the serial number and I will check the warranty.",
+            "status": null,
+            "success": null,
+            "booking_id": "",
+            "requested": "",
+            "argument": "",
+            "latency": 1500
+          },
+          "before": "1500 ms · Please read me the serial number and I will check the warranty.",
+          "after": "1500 ms · Please read me the serial number and I will check the warranty.",
+          "was": true,
+          "passed": true
+        }
+      ],
+      "total": 6,
+      "before": 2,
+      "after": 6,
+      "regressions": 0
+    }
+  ]
+}

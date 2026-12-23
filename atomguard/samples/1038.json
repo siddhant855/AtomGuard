@@ -1,0 +1,42 @@
+{
+  "callId": "AG-1038",
+  "agent": {
+    "name": "Nova Support"
+  },
+  "title": "Warranty check",
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Welcome to Nova support.",
+      "at_ms": 100,
+      "end_ms": 1905
+    },
+    {
+      "role": "user",
+      "content": "I need to check the warranty on a keyboard.",
+      "at_ms": 2305,
+      "end_ms": 5010
+    },
+    {
+      "role": "agent",
+      "content": "Do you have the serial number?",
+      "at_ms": 5410,
+      "end_ms": 7385
+    },
+    {
+      "role": "user",
+      "content": "Yes, I have it right here.",
+      "at_ms": 7785,
+      "end_ms": 9930
+    },
+    {
+      "role": "agent",
+      "content": "Please read me the serial number and I will check the warranty.",
+      "at_ms": 13730,
+      "latency_ms": 3800,
+      "end_ms": 17410
+    }
+  ],
+  "toolCalls": [],
+  "duration": 17.81
+}

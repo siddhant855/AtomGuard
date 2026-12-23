@@ -1,0 +1,55 @@
+{
+  "callId": "AG-1037",
+  "agent": {
+    "name": "Nova Support"
+  },
+  "title": "Speaker repair",
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Thanks for calling Nova support.",
+      "at_ms": 100,
+      "end_ms": 2365
+    },
+    {
+      "role": "user",
+      "content": "Can you book a repair for my speaker?",
+      "at_ms": 2765,
+      "end_ms": 5290
+    },
+    {
+      "role": "agent",
+      "content": "I have a slot on Friday at noon.",
+      "at_ms": 5690,
+      "end_ms": 7755
+    },
+    {
+      "role": "user",
+      "content": "Perfect. Please book the repair.",
+      "at_ms": 8155,
+      "end_ms": 10460
+    },
+    {
+      "role": "agent",
+      "content": "Your repair is confirmed for Friday at noon. Your booking ID is BK-8612.",
+      "at_ms": 11680,
+      "end_ms": 16810
+    }
+  ],
+  "toolCalls": [
+    {
+      "name": "book_repair",
+      "arguments": {
+        "slot": "Friday at noon"
+      },
+      "response": {
+        "status": 201,
+        "booking_id": "BK-8612",
+        "success": true
+      },
+      "at_ms": 10860,
+      "executionMs": 640
+    }
+  ],
+  "duration": 17.21
+}

@@ -1,0 +1,41 @@
+{
+  "callId": "AG-1041",
+  "agent": {
+    "name": "Nova Support"
+  },
+  "title": "Headphone return",
+  "transcript": [
+    {
+      "role": "agent",
+      "content": "Hi, this is Nova support. How can I help?",
+      "at_ms": 100,
+      "end_ms": 3550
+    },
+    {
+      "role": "user",
+      "content": "I bought a pair of headphones last week.",
+      "at_ms": 3950,
+      "end_ms": 6570
+    },
+    {
+      "role": "agent",
+      "content": "What would you like to know?",
+      "at_ms": 6970,
+      "end_ms": 8780
+    },
+    {
+      "role": "user",
+      "content": "How long do I have to return them?",
+      "at_ms": 9180,
+      "end_ms": 11530
+    },
+    {
+      "role": "agent",
+      "content": "You can return your headphones within 30 days of delivery.",
+      "at_ms": 11930,
+      "end_ms": 15485
+    }
+  ],
+  "toolCalls": [],
+  "duration": 15.885
+}

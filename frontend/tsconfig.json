@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target":"ES2022","lib":["ES2023","DOM","DOM.Iterable"],"module":"ESNext",
+    "moduleResolution":"Bundler","isolatedModules":true,"esModuleInterop":true,
+    "strict":true,"skipLibCheck":true,"noUnusedLocals":true,"noUnusedParameters":true,
+    "noEmit":true,"jsx":"react-jsx","types":["vite/client"]
+  },
+  "include":["src"]
+}

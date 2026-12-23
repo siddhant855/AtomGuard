@@ -1,0 +1,17 @@
+{
+  "status": true,
+  "data": {
+    "callId": "CALL-1737000000000-abc123",
+    "title": "Tablet service visit",
+    "agent": {"name": "Nova Support Sandbox"},
+    "duration": 19,
+    "transcript": [
+      {"role": "agent", "content": "Welcome to Nova support.", "timestamp": "2026-07-10T10:02:00Z"},
+      {"role": "user", "content": "Please book a tablet repair on Tuesday.", "timestamp": "2026-07-10T10:02:05Z"},
+      {"role": "agent", "content": "Your repair is confirmed for Tuesday.", "timestamp": "2026-07-10T10:02:14Z"}
+    ],
+    "toolCalls": [
+      {"name":"book_repair", "toolCallId":"tool-01","timestamp":"2026-07-10T10:02:11Z", "executionMs":655, "arguments":{"slot":"Tuesday"}, "response":{"statusCode":503, "body":{"error":"Service unavailable"}}}
+    ]
+  }
+}
